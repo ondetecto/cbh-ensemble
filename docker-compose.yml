@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    working_dir: /app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --log-level debug
+    ports:
+      - "8001:8000"
+    environment:
+      - DATA_DIR=/data
+      - MODE=prod
+      - GC_ENABLED=0
+    volumes:
+      - ./app:/app
+      - ./data:/data
+      - ./models:/models
+      - ./config:/config
+
+  ui:
+    build: .
+    working_dir: /app
+    command: python -m streamlit run /app/ui.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    depends_on:
+      - api
+    ports:
+      - "8501:8501"
+    environment:
+      - DATA_DIR=/data
+      - API_URL=http://api:8000
+    volumes:
+      - ./app:/app
+      - ./data:/data
+      - ./models:/models
+      - ./config:/config

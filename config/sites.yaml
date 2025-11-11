@@ -1,0 +1,14 @@
+sites:
+  - icao: ULLI
+    name: Pulkovo
+    lat: 59.8003
+    lon: 30.2625
+    elev_m: 24
+    gc_radius_km: 40
+
+  - icao: UUWW
+    name: Vnukovo
+    lat: 55.591
+    lon: 37.261
+    elev_m: 209
+    gc_radius_km: 40

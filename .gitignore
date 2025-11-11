@@ -1,0 +1,15 @@
+﻿__pycache__/
+.venv/
+*.pyc
+
+data/**/*
+!data/README.md
+
+models/**/*
+!models/README.md
+
+*.parquet
+*.zarr/
+*.joblib
+
+.DS_Store
